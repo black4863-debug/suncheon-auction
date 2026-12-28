@@ -1,0 +1,6 @@
+# 내부 자료·작업 도구는 홈페이지에 올리지 않음
+*.txt
+!robots.txt
+data/court_raw_*.json
+data/picks.json
+tools/
