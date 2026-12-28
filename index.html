@@ -636,7 +636,22 @@ document.getElementById("moreBtn").onclick = () => { st.shown += PAGE; renderLis
 document.getElementById("nAll").textContent = ITEMS.length;
 document.getElementById("nApt").textContent = ITEMS.filter(i => i.type === "아파트").length;
 document.getElementById("nCheap").textContent = ITEMS.filter(i => pct(i) <= 50).length;
+// 상세페이지의 "목록으로 돌아가기"로 오면 보던 조건과 위치를 되살린다
+const LS = "listState", LB = "listBack";
+let back = null;
+try{ if(sessionStorage.getItem(LB)){ sessionStorage.removeItem(LB); back = JSON.parse(sessionStorage.getItem(LS)); } }catch(err){}
+if(back){ Object.assign(st, back.st); document.getElementById("sQ").value = st.q; document.getElementById("sSort").value = st.sort; }
 renderPicks(); refresh();
+if(back){
+  const go = () => { const el = back.id && document.querySelector(`#${back.grid} [data-open="${back.id}"]`);
+    scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - back.top : back.y, behavior: "instant" }); };
+  let moved = false; ["wheel", "touchstart", "keydown", "mousedown"].forEach(n => addEventListener(n, () => moved = true, { once: true, passive: true }));
+  go(); addEventListener("load", () => { if(!moved) go(); });
+}
+addEventListener("pagehide", () => { try{
+  const c = [...document.querySelectorAll(".grid > .card")].find(x => x.getBoundingClientRect().bottom > 160), r = c && c.getBoundingClientRect(), on = c && r.top < innerHeight;
+  sessionStorage.setItem(LS, JSON.stringify({ st, y: scrollY, grid: on ? c.parentElement.id : "", id: on ? c.dataset.open : "", top: on ? r.top : 0 }));
+}catch(err){} });
 </script>
 </body>
 </html>
