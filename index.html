@@ -295,7 +295,7 @@ footer strong{color:var(--text);}
 </style>
 </head>
 <body>
-<div class="topline">광주지방법원 순천지원 경매물건 <b>매주 업데이트</b> · <span class="hide-m">상담 <b>010-6482-8545</b> · </span><span id="updLine"></span></div>
+<div class="topline">광주지방법원 순천지원 경매물건 <b>매주 업데이트</b><span class="hide-m"> · 상담 <b>010-6482-8545</b></span></div>
 
 <header class="header">
   <div class="header-in">
@@ -636,8 +636,6 @@ document.getElementById("moreBtn").onclick = () => { st.shown += PAGE; renderLis
 document.getElementById("nAll").textContent = ITEMS.length;
 document.getElementById("nApt").textContent = ITEMS.filter(i => i.type === "아파트").length;
 document.getElementById("nCheap").textContent = ITEMS.filter(i => pct(i) <= 50).length;
-document.getElementById("briefDate").textContent = D.updated ? `${ymd(D.updated)} 순천지원 브리핑` : "순천지원 브리핑";
-document.getElementById("updLine").textContent = D.updated ? `마지막 업데이트 ${ymd(D.updated)}` : "";
 renderPicks(); refresh();
 </script>
 </body>
