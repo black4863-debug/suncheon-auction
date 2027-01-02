@@ -1,6 +1,6 @@
 // 경매물건 데이터 — tools/build_data.mjs가 만든다. 직접 고치지 말고 picks.json·원자료를 고친 뒤 다시 만들 것
 window.AUCTION_DATA = {
- "updated": "2026-12-31",
+ "updated": "2027-01-02",
  "court": "광주지방법원 순천지원",
  "items": [
   {
@@ -2248,21 +2248,6 @@ window.AUCTION_DATA = {
    "area": "전용 59.8㎡ (18.1평)",
    "appraisal": 69000000,
    "minimum": 69000000,
-   "fails": 0,
-   "date": "2027-01-04",
-   "dept": "경매4계",
-   "note": ""
-  },
-  {
-   "id": "2026타경51080-1",
-   "caseNo": "2026타경51080",
-   "type": "토지",
-   "region": "여수",
-   "addr": "여수시 오천동 산32-5",
-   "map": "여수시 오천동 산32-5",
-   "area": "임야 1780㎡ (538.4평)",
-   "appraisal": 119260000,
-   "minimum": 119260000,
    "fails": 0,
    "date": "2027-01-04",
    "dept": "경매4계",
